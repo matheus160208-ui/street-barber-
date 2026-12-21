@@ -1,0 +1,41 @@
+{
+  "name": "street-company-barbearia",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test \"tests/unit/*.test.ts\"",
+    "test:db": "node --test \"tests/db/*.test.ts\"",
+    "test:e2e": "python tests/e2e/run_e2e.py",
+    "db:seed:generate": "node scripts/generate-seed.ts",
+    "admin:create": "node --env-file=.env.local scripts/create-admin.mjs",
+    "demo:hash": "node scripts/demo-password-hash.ts",
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:db && npm run build"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
