@@ -61,6 +61,20 @@ export function MotionController() {
         const total = r.height - vh;
         const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
         el.style.setProperty("--p", p.toFixed(4));
+        if (touchTilt) tiltByPosition(el);
+      }
+    };
+    // Celular (sem mouse): os cartões 3D inclinam conforme passam pela tela.
+    const touchTilt = !reduced.matches && window.matchMedia("(hover: none)").matches;
+    const tiltByPosition = (el: HTMLElement) => {
+      const vw = window.innerWidth;
+      for (const card of el.querySelectorAll<HTMLElement>(".tilt")) {
+        const r = card.getBoundingClientRect();
+        if (r.right < 0 || r.left > vw) continue;
+        const d = Math.max(-1, Math.min(1, (r.left + r.width / 2 - vw / 2) / (vw / 2)));
+        card.style.setProperty("--ry", `${(-d * 18).toFixed(2)}deg`);
+        card.style.setProperty("--rx", `${(4 * (1 - Math.abs(d))).toFixed(2)}deg`);
+        card.style.setProperty("--mx", `${(50 - d * 45).toFixed(1)}%`);
       }
     };
     function schedule() {

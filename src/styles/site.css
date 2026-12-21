@@ -756,9 +756,8 @@ html[data-intro-playing] .hero__line > span {
     height: 62vh;
     right: -5rem;
     top: 34%;
-    opacity: 0.55;
-    filter: none;
-    animation: none;
+    opacity: 0.6;
+    filter: drop-shadow(0 0 24px rgba(143, 44, 255, 0.55));
   }
   .hero__line:nth-child(2) > span {
     -webkit-text-stroke-width: 1.5px;
@@ -767,10 +766,8 @@ html[data-intro-playing] .hero__line > span {
     bottom: 4.5rem;
   }
   .hero__grid {
-    display: none;
-  }
-  .hero__glow {
-    animation: none;
+    background-size: 48px 48px;
+    mask-image: radial-gradient(90% 60% at 60% 45%, #000, transparent 80%);
   }
 }
 
@@ -843,16 +840,16 @@ html[data-intro-playing] .hero__line > span {
   object-fit: cover;
 }
 @media (max-width: 900px) {
+  /* Celular: mesma faixa fixada do computador, que anda para o lado com a rolagem */
   .about__band {
-    height: 50vh;
+    height: 130svh;
   }
   .about__band-sticky {
-    position: relative;
-    height: 50vh;
+    height: 100svh;
   }
   .about__band-text {
-    animation: marquee 22s linear infinite;
-    transform: none;
+    font-size: 34vw;
+    transform: translateX(calc(8vw - var(--p, 0) * 260vw));
   }
   .about__grid {
     margin-top: 0;
@@ -1249,8 +1246,41 @@ html[data-intro-playing] .hero__line > span {
   color: #fff;
 }
 
-/* Celular / tablet: sem fixação, cartões com deslize lateral */
-@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+/* Celular / tablet: a mesma seção fixada do computador, que passa para o lado com a rolagem */
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .plans {
+    height: calc(100svh + var(--shift, 0px));
+  }
+  .plans__sticky {
+    height: 100svh;
+  }
+  .plans__panel {
+    padding: 5.5rem 1.25rem 5.5rem;
+  }
+  .plans__panel--intro {
+    width: 88vw;
+  }
+  .plans__panel--family {
+    gap: 1rem;
+  }
+  .plans__family-head {
+    width: 72vw;
+    max-width: 340px;
+  }
+  .plans__cards {
+    gap: 1rem;
+  }
+  .plan-card {
+    width: min(72vw, 300px);
+  }
+  .plan-card__inner {
+    min-height: min(58svh, 460px);
+    padding: 1.4rem;
+  }
+}
+
+/* Movimento reduzido: sem fixação, cartões com deslize lateral */
+@media (prefers-reduced-motion: reduce) {
   .plans {
     height: auto;
   }
