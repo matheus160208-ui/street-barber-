@@ -12,7 +12,7 @@ A demo é o mesmo código com `DEMO_MODE=true`. O proxy do servidor (`src/proxy.
 ## Configurar
 
 1. `npm run demo:hash` → digite a senha da demo (não aparece na tela). Copie `DEMO_PASSWORD_HASH` e `DEMO_COOKIE_SECRET`.
-2. No projeto da demo na Vercel, defina:
+2. No site da demo na Netlify (*Environment variables*), defina:
    ```
    DEMO_MODE=true
    DEMO_PASSWORD_HASH=...
@@ -23,12 +23,8 @@ A demo é o mesmo código com `DEMO_MODE=true`. O proxy do servidor (`src/proxy.
 3. Para prorrogar ou encerrar, altere `DEMO_EXPIRES_AT` e faça *Redeploy*. Para invalidar todos os acessos já
    concedidos, troque `DEMO_COOKIE_SECRET`.
 
-## Endereço `streetcompany.vercel.app`
+## Endereço
 
-O subdomínio `*.vercel.app` vem do nome do projeto; só é possível usar `streetcompany` se o nome estiver livre na
-Vercel no momento da criação (a disponibilidade só se confirma ao criar o projeto).
-
-**Plano:** a política da Vercel limita o Hobby a uso não comercial. Uma demonstração feita para vender o projeto
-pode ser considerada uso comercial; o caminho seguro é hospedar a demo num time **Pro** (do desenvolvedor ou do
-cliente). A proteção por senha nativa da Vercel é recurso pago; por isso a demo usa a proteção própria descrita acima,
-que funciona em qualquer plano.
+O endereço `*.netlify.app` vem do nome do site na Netlify (ex.: `streetcompany.netlify.app`); só dá para usar um nome
+que esteja livre. A demo pode ser um segundo site na mesma conta gratuita, apontando para o mesmo repositório, com
+`DEMO_MODE=true`. A proteção por senha é a própria do projeto (descrita acima) e funciona no plano gratuito.

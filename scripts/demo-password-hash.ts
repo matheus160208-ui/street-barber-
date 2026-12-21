@@ -16,7 +16,7 @@ rl.question("", async (pw) => {
     console.error("Senha muito curta.");
     process.exit(1);
   }
-  console.log("\nCopie para as variáveis de ambiente da Vercel (ambiente da demo):\n");
+  console.log("\nCopie para as variáveis de ambiente da hospedagem (site da demo):\n");
   console.log(`DEMO_PASSWORD_HASH=${await hashDemoPassword(pw)}`);
   console.log(`DEMO_COOKIE_SECRET=${randomBytes(32).toString("base64url")}`);
 });

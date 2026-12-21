@@ -7,9 +7,9 @@ Modelo: pagamento único; o cliente fica dono de código, contas e dados.
 1. **GitHub** (ou GitLab): repositório privado com o código. Transferir em *Settings → Transfer ownership*.
 2. **Supabase**: criar a organização no e-mail da barbearia. Se o projeto foi criado em outra conta, usar
    *Project Settings → General → Transfer project* para a organização do cliente.
-3. **Vercel**: time Pro do cliente; importar o repositório e cadastrar as variáveis (ou transferir o projeto em
-   *Settings → General → Transfer*).
-4. **Domínio**: Registro.br no CPF/CNPJ do cliente; apontar o DNS para a Vercel.
+3. **Netlify**: conta (team) do cliente; importar o repositório e cadastrar as variáveis, ou transferir o site em
+   *Project configuration → General → Transfer project*.
+4. **Domínio**: Registro.br no CPF/CNPJ do cliente; apontar o DNS para a Netlify.
 5. **E-mail do administrador**: endereço controlado pela barbearia (recebe a recuperação de senha).
 
 ## Checklist de entrega
@@ -18,7 +18,7 @@ Modelo: pagamento único; o cliente fica dono de código, contas e dados.
 - [ ] Banco criado com a migração e o seed; RLS ativo (Supabase → Advisors sem alertas de segurança)
 - [ ] Cadastro público desativado no Supabase; URLs de redirecionamento configuradas
 - [ ] Administrador criado pelo próprio cliente (`npm run admin:create`), senha definida por ele
-- [ ] Variáveis de ambiente cadastradas na Vercel; nenhuma chave em arquivos do repositório
+- [ ] Variáveis de ambiente cadastradas na Netlify e segredos do GitHub Actions configurados; nenhuma chave em arquivos do repositório
 - [ ] Logo original instalada; endereço, preços e durações confirmados no painel e publicados
 - [ ] Domínio apontado; Search Console verificado; sitemap enviado
 - [ ] Chaves usadas durante o desenvolvimento **rotacionadas** (Supabase → API Keys) após a transferência

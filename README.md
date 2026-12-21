@@ -3,7 +3,7 @@
 Site comercial (Umuarama-PR) com abertura cinematográfica, Planos Street, galeria e avaliações administráveis,
 e um painel administrativo próprio com rascunho → pré-visualização (desktop e celular) → publicação e histórico.
 
-**Stack:** Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Supabase (PostgreSQL, Auth, Storage, RLS) · Vercel.
+**Stack:** Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Supabase (PostgreSQL, Auth, Storage, RLS) · Netlify (plano gratuito).
 Dependências de produção: `next`, `react`, `@supabase/supabase-js`, `@supabase/ssr`, `zod`, `server-only`.
 
 ## Estrutura
@@ -64,7 +64,7 @@ Configuração do banco, do administrador e da publicação: **[docs/INSTALACAO.
 
 ## Documentação
 
-- [docs/INSTALACAO.md](docs/INSTALACAO.md) — banco, admin, variáveis, Vercel, domínio, Search Console
+- [docs/INSTALACAO.md](docs/INSTALACAO.md) — banco, admin, variáveis, Netlify, domínio, Search Console
 - [docs/DEMO.md](docs/DEMO.md) — demonstração privada com senha e validade
 - [docs/CUSTOS-E-SERVICOS.md](docs/CUSTOS-E-SERVICOS.md) — serviços externos, planos e limites verificados
 - [docs/TRANSFERENCIA.md](docs/TRANSFERENCIA.md) — entrega às contas do cliente e garantia

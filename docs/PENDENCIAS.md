@@ -8,5 +8,5 @@
 | Fotos reais (galeria, banners) | Galeria vazia com link para o Instagram; ilustrações marcadas como conceituais |
 | Depoimentos reais autorizados | Seção mostra aviso, sem depoimentos inventados |
 | Período de cobrança dos planos (ex.: /mês) | Não exibido (campo editável em Planos) |
-| Contas Supabase e Vercel (e decisão sobre o plano Pro) | Sem elas o painel não funciona online |
+| Contas Supabase e Netlify (gratuitas) | Sem elas o site não fica online e o painel não funciona |
 | Acesso oficial ao CashBarber (se desejar indicadores) | Somente link de agendamento |

@@ -56,15 +56,25 @@ Depois, a troca de senha e “Sair de todos os dispositivos” ficam em **Config
 A logo original fornecida está em `public/brand/logo-street-company.png` (PNG 1536×1024, cópia idêntica, byte a byte). Para trocar por outro arquivo oficial, substitua-o e atualize `src/lib/brand.ts` com caminho, largura e
 altura reais. O arquivo é usado sem alteração (sem recolorir/distorcer). Sem ele, o site mostra só o nome em texto.
 
-## 6. Vercel
+## 6. Hospedagem na Netlify (gratuita)
 
-1. Importe o repositório Git na Vercel (Framework: Next.js; comandos padrão).
-2. Cadastre as variáveis de ambiente (Production). `NEXT_PUBLIC_SITE_URL` = domínio final.
-3. Deploy. Depois, em **Domains**, aponte o domínio próprio.
-4. Em Supabase → URL Configuration, inclua o domínio final.
+1. Em netlify.com, entre com o GitHub → **Add new project → Import an existing project** → escolha o repositório.
+   As configurações de build vêm do `netlify.toml` (não altere).
+2. **Environment variables**: cadastre as mesmas variáveis do `.env.local` (`SUPABASE_SECRET_KEY` e
+   `RATE_LIMIT_PEPPER` marcadas como *secret*). `NEXT_PUBLIC_SITE_URL` = endereço final do site.
+3. **Deploy**. O endereço inicial é `NOME.netlify.app` (o nome se escolhe em *Project configuration → Change project name*).
+4. Domínio próprio (opcional): *Domain management → Add a domain*.
+5. Em Supabase → URL Configuration, inclua o endereço final (`https://NOME.netlify.app/auth/confirm`).
 
-**Plano:** a Vercel restringe o plano Hobby (gratuito) a uso pessoal e não comercial — o site de uma empresa exige o
-plano **Pro**. Detalhes em [CUSTOS-E-SERVICOS.md](CUSTOS-E-SERVICOS.md).
+A cada envio (push) para a branch `main` no GitHub, a Netlify publica a nova versão sozinha.
+
+**Manter o banco gratuito ativo:** no GitHub, em *Settings → Secrets and variables → Actions*, crie
+`SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY`. A tarefa `.github/workflows/supabase-keepalive.yml` lê o banco a cada
+3 dias para o Supabase Free não pausar o projeto. Se ainda assim o banco ficar fora do ar, o site mostra o conteúdo
+inicial em vez de uma página de erro e volta ao normal sozinho em poucos minutos depois que o banco voltar.
+
+**Alternativa paga:** o projeto também roda na Vercel sem mudanças, mas o plano gratuito dela (Hobby) é restrito a
+uso não comercial; para a barbearia seria o Pro. Detalhes em [CUSTOS-E-SERVICOS.md](CUSTOS-E-SERVICOS.md).
 
 ## 7. Google Search Console
 

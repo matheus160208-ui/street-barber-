@@ -1,0 +1,12 @@
+# Publicação na Netlify (plano gratuito). O adaptador oficial de Next.js da
+# Netlify é instalado automaticamente; nada mais é necessário aqui.
+# As variáveis de ambiente (Supabase etc.) são cadastradas no painel da Netlify,
+# nunca neste arquivo.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"

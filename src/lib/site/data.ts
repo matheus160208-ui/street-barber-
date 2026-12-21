@@ -3,70 +3,39 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createPublicClient } from "@/lib/supabase/server";
-import { DEFAULT_SECTIONS, DEFAULT_SETTINGS, defaultSnapshot } from "./defaults";
-import {
-  SECTION_KEYS,
-  sectionSchema,
-  settingsSchema,
-  type Section,
-  type SectionKey,
-  type SiteSnapshot,
-} from "./schema";
+import { DEFAULT_SETTINGS } from "./defaults";
+import { normalizeSnapshot, resolvePublished, type PublishedSite } from "./published";
+import { SECTION_KEYS, type Section, type SectionKey, type SiteSnapshot } from "./schema";
+
+export type { PublishedSite };
+export { normalizeSnapshot };
 
 export const SITE_TAG = "published-site";
-
-export type PublishedSite = SiteSnapshot & {
-  releaseId: number | null;
-  publishedAt: string | null;
-  source: "release" | "defaults";
-};
 
 /** Versão publicada do site (cacheada; invalidada ao publicar). */
 export async function getPublishedSite(): Promise<PublishedSite> {
   "use cache";
   cacheTag(SITE_TAG);
-  cacheLife("hours");
 
   if (!isSupabaseConfigured) {
-    return { ...defaultSnapshot(), releaseId: null, publishedAt: null, source: "defaults" };
+    cacheLife("hours");
+    return resolvePublished({ data: null, error: null });
   }
   const supabase = createPublicClient();
-  const { data, error } = await supabase
+  const result = await supabase
     .from("releases")
     .select("id, snapshot, published_at")
     .order("published_at", { ascending: false })
     .limit(1)
     .maybeSingle();
-  if (error) throw new Error(`Falha ao carregar o site publicado: ${error.message}`);
-  if (!data) {
-    return { ...defaultSnapshot(), releaseId: null, publishedAt: null, source: "defaults" };
+  if (result.error) {
+    // Banco indisponível: mostra o conteúdo inicial e tenta de novo em poucos minutos.
+    console.error("Falha ao carregar o site publicado:", result.error.message);
+    cacheLife("minutes");
+  } else {
+    cacheLife("hours");
   }
-  return {
-    ...normalizeSnapshot(data.snapshot as Partial<SiteSnapshot>),
-    releaseId: data.id,
-    publishedAt: data.published_at,
-    source: "release",
-  };
-}
-
-/** Garante que snapshots antigos continuem válidos se novos campos forem adicionados. */
-export function normalizeSnapshot(raw: Partial<SiteSnapshot>): SiteSnapshot {
-  const base = defaultSnapshot();
-  const settings = settingsSchema.safeParse({ ...DEFAULT_SETTINGS, ...(raw.settings ?? {}) });
-  const sections = {} as Record<SectionKey, Section>;
-  for (const key of SECTION_KEYS) {
-    const parsed = sectionSchema.safeParse({ ...DEFAULT_SECTIONS[key], ...(raw.sections?.[key] ?? {}) });
-    sections[key] = parsed.success ? parsed.data : DEFAULT_SECTIONS[key];
-  }
-  return {
-    version: 1,
-    settings: settings.success ? settings.data : base.settings,
-    sections,
-    services: raw.services ?? [],
-    plans: raw.plans ?? base.plans,
-    gallery: raw.gallery ?? { categories: [], items: [] },
-    reviews: raw.reviews ?? [],
-  };
+  return resolvePublished(result);
 }
 
 /**
