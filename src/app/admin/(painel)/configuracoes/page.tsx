@@ -7,6 +7,9 @@ import { Checkbox, TextArea, TextField } from "@/components/admin/Fields";
 import { saveSettingsAction } from "../../_actions/content";
 import { changePasswordAction, logoutAction } from "../../_actions/auth";
 
+// Painel: cada página depende do login validado no servidor, então pode esperar.
+export const instant = false;
+
 export const metadata: Metadata = { title: "Configurações" };
 
 const DAY_LABELS: Record<(typeof DAY_CODES)[number], string> = {

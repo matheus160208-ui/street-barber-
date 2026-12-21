@@ -9,6 +9,9 @@ import { PublishForm } from "@/components/admin/PublishForm";
 import { Checkbox, ImageField, TextArea, TextField } from "@/components/admin/Fields";
 import { saveSectionAction } from "../../_actions/content";
 
+// Painel: cada página depende do login validado no servidor, então pode esperar.
+export const instant = false;
+
 export const metadata: Metadata = { title: "Editor por seções" };
 
 const ANCHORS: Record<SectionKey, string> = {

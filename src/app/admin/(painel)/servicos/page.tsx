@@ -8,6 +8,9 @@ import { Checkbox, ImageField, SelectField, TextArea, TextField } from "@/compon
 import { MoveButtons } from "@/components/admin/MoveButtons";
 import { deleteServiceAction, saveServiceAction } from "../../_actions/content";
 
+// Painel: cada página depende do login validado no servidor, então pode esperar.
+export const instant = false;
+
 export const metadata: Metadata = { title: "Serviços" };
 
 type Service = {

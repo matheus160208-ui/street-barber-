@@ -11,6 +11,9 @@ import {
   saveGalleryItemAction,
 } from "../../_actions/content";
 
+// Painel: cada página depende do login validado no servidor, então pode esperar.
+export const instant = false;
+
 export const metadata: Metadata = { title: "Galeria" };
 
 type Item = {

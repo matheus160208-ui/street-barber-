@@ -6,6 +6,9 @@ import { DEFAULT_SETTINGS } from "@/lib/site/defaults";
 import type { SiteSettings } from "@/lib/site/schema";
 import { isAddressPublishable } from "@/lib/site/links";
 
+// Painel: cada página depende do login validado no servidor, então pode esperar.
+export const instant = false;
+
 export const metadata: Metadata = { title: "Dashboard" };
 
 function fmt(d: string | null | undefined) {

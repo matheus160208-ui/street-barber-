@@ -6,6 +6,9 @@ import { Checkbox, SelectField, TextArea, TextField } from "@/components/admin/F
 import { MoveButtons } from "@/components/admin/MoveButtons";
 import { saveReviewAction, setReviewStateAction } from "../../_actions/content";
 
+// Painel: cada página depende do login validado no servidor, então pode esperar.
+export const instant = false;
+
 export const metadata: Metadata = { title: "Avaliações" };
 
 type Review = PublicReview & { status: "pending" | "approved"; active: boolean };

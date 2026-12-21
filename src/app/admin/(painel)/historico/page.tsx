@@ -4,6 +4,9 @@ import { PublishForm } from "@/components/admin/PublishForm";
 import { ConfirmButton } from "@/components/admin/ActionForm";
 import { republishAction } from "../../_actions/publish";
 
+// Painel: cada página depende do login validado no servidor, então pode esperar.
+export const instant = false;
+
 export const metadata: Metadata = { title: "Publicação e histórico" };
 
 const ENTITY: Record<string, string> = {

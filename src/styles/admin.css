@@ -751,6 +751,7 @@
   border-top: 1px solid var(--a-border);
 }
 .editor__preview {
+  min-width: 0;
   position: sticky;
   top: 1rem;
 }
@@ -775,6 +776,7 @@
   color: #000;
 }
 .editor__frames {
+  min-width: 0;
   display: flex;
   gap: 1rem;
   align-items: flex-start;
@@ -790,22 +792,19 @@
   border: 0;
   transform-origin: 0 0;
 }
+/* --fit = largura da moldura / 1280 (calculado no EditorShell) */
 .frame--desktop {
   flex: 1;
-  height: 560px;
+  min-width: 0;
+  height: calc(var(--fit, 0.5) * 1120px);
   position: relative;
 }
 .frame--desktop iframe {
+  position: absolute;
+  inset: 0 auto auto 0;
   width: 1280px;
   height: 1120px;
-  transform: scale(0.5);
-}
-.is-desktop .frame--desktop {
-  height: 760px;
-}
-.is-desktop .frame--desktop iframe {
-  transform: scale(0.68);
-  height: 1118px;
+  transform: scale(var(--fit, 0.5));
 }
 .frame--mobile {
   flex: 0 0 auto;
@@ -827,7 +826,8 @@
   .editor__preview {
     position: static;
   }
-  .frame--desktop {
+  /* Em telas menores, "Ambos" mostra só o celular; "Desktop" continua disponível. */
+  .is-both .frame--desktop {
     display: none;
   }
 }

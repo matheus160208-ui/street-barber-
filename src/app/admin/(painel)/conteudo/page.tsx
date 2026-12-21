@@ -5,6 +5,9 @@ import { mediaUrl } from "@/lib/env";
 import { DEFAULT_SECTIONS } from "@/lib/site/defaults";
 import { SECTION_KEYS, SECTION_LABELS, type Section } from "@/lib/site/schema";
 
+// Painel: cada página depende do login validado no servidor, então pode esperar.
+export const instant = false;
+
 export const metadata: Metadata = { title: "Conteúdo" };
 
 export default async function ContentPage() {

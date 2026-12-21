@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ActionForm } from "./ActionForm";
 import type { ActionState } from "@/lib/admin/form";
 
@@ -48,9 +48,9 @@ export function EditorShell({ action, anchor, children, publishSlot }: Props) {
         </div>
         <div className={`editor__frames is-${device}`}>
           {device !== "mobile" && (
-            <div className="frame frame--desktop">
+            <DesktopFrame>
               <iframe key={`d${version}`} src={src} title="Pré-visualização desktop" loading="lazy" />
-            </div>
+            </DesktopFrame>
           )}
           {device !== "desktop" && (
             <div className="frame frame--mobile">
@@ -59,6 +59,25 @@ export function EditorShell({ action, anchor, children, publishSlot }: Props) {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Moldura que reduz a página de 1280px para caber na largura disponível. */
+function DesktopFrame({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => el.style.setProperty("--fit", String(el.clientWidth / 1280));
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="frame frame--desktop">
+      {children}
     </div>
   );
 }

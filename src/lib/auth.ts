@@ -1,5 +1,6 @@
 import "server-only";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createSessionClient } from "@/lib/supabase/server";
 import { isDemoMode } from "@/lib/demo-config";
@@ -13,6 +14,8 @@ export type AdminContext = {
 /** Retorna o contexto do administrador ou null. Valida o JWT no servidor (getClaims). */
 export async function getAdmin(): Promise<AdminContext | null> {
   if (!isSupabaseConfigured || isDemoMode()) return null;
+  // A validação do login lê o relógio (expiração do token): só na hora do pedido.
+  await connection();
   const supabase = await createSessionClient();
   const { data, error } = await supabase.auth.getClaims();
   if (error || !data?.claims?.sub) return null;
