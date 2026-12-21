@@ -1872,6 +1872,14 @@ html[data-intro-playing] .hero__line > span {
   html[data-intro-playing] .fab {
     display: none;
   }
+  /* Selo "Powered by Netlify" do plano gratuito: um quadro fixo de 64px no canto inferior.
+     A barra sobe para ficar acima dele, e o rodapé ganha espaço para nada ficar escondido. */
+  body:has(#nl-badge-frame) .fab {
+    bottom: calc(64px + 0.5rem + env(safe-area-inset-bottom));
+  }
+  body:has(#nl-badge-frame) {
+    padding-bottom: 64px;
+  }
 }
 
 /* ---------- Refinamentos ---------- */
