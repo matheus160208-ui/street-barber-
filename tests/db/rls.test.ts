@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 
 const root = new URL("../../", import.meta.url);
-const migration = ["20261221000000_initial.sql", "20261221010000_grants.sql"]
+const migration = ["20261221000000_initial.sql", "20261221010000_grants.sql", "20261221020000_login_rpc.sql"]
   .map((f) => readFileSync(new URL(`supabase/migrations/${f}`, root), "utf8"))
   .join("\n");
 const seed = readFileSync(new URL("supabase/seed.sql", root), "utf8");
@@ -128,6 +128,23 @@ test("tentativas de login só acessíveis pela chave secreta", async () => {
   await assert.rejects(as("authenticated", ADMIN, "select * from public.login_attempts"), /permission denied/);
   await as("service_role", null, "insert into public.login_attempts (key_hash, success) values ('x', false)");
   await as("service_role", null, "select public.prune_login_attempts()");
+});
+
+test("limite de login funciona pelo site público sem chave secreta", async () => {
+  const k = "a".repeat(64);
+  // a tabela continua fechada para o visitante
+  await assert.rejects(as("anon", null, "select * from public.login_attempts"), /permission denied/);
+  // mas o visitante registra e consulta tentativas pelas funções controladas
+  await as("anon", null, "select public.record_login_attempts($1, false)", [[k, "b".repeat(64)]]);
+  await as("anon", null, "select public.record_login_attempts($1, false)", [[k]]);
+  const r = (await as("anon", null, "select key_hash, success from public.recent_login_attempts($1)", [[k]])) as {
+    rows: { success: boolean }[];
+  };
+  assert.equal(r.rows.length, 2);
+  assert.ok(r.rows.every((x) => x.success === false));
+  // só aceita hashes no formato esperado e no máximo 4 por chamada
+  await assert.rejects(as("anon", null, "select public.record_login_attempts($1, false)", [["nao-e-hash"]]));
+  await assert.rejects(as("anon", null, "select public.record_login_attempts($1, false)", [Array(5).fill(k)]));
 });
 
 test("storage: apenas admin envia mídia", async () => {

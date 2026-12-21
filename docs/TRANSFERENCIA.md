@@ -17,7 +17,7 @@ Modelo: pagamento único; o cliente fica dono de código, contas e dados.
 - [ ] Código no repositório do cliente, com este README e a pasta `docs/`
 - [ ] Banco criado com a migração e o seed; RLS ativo (Supabase → Advisors sem alertas de segurança)
 - [ ] Cadastro público desativado no Supabase; URLs de redirecionamento configuradas
-- [ ] Administrador criado pelo próprio cliente (`npm run admin:create`), senha definida por ele
+- [ ] Administrador criado pelo próprio cliente (ver INSTALACAO.md, seção 3), senha definida por ele
 - [ ] Variáveis de ambiente cadastradas na Netlify e segredos do GitHub Actions configurados; nenhuma chave em arquivos do repositório
 - [ ] Logo original instalada; endereço, preços e durações confirmados no painel e publicados
 - [ ] Domínio apontado; Search Console verificado; sitemap enviado

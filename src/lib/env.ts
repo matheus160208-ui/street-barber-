@@ -1,4 +1,4 @@
-/** Variáveis públicas (seguras no navegador). Chaves secretas ficam em lib/supabase/admin.ts. */
+/** Variáveis públicas (seguras no navegador). O site não usa a chave secreta do Supabase. */
 export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 export const SUPABASE_PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
 

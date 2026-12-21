@@ -6,7 +6,8 @@
 2. **SQL Editor** → cole e execute, nesta ordem:
    1. `supabase/migrations/20261221000000_initial.sql` (tabelas, RLS, auditoria, bucket `media`)
    2. `supabase/migrations/20261221010000_grants.sql` (permissões: projetos novos do Supabase não liberam as tabelas sozinhos)
-   3. `supabase/seed.sql` (conteúdo inicial: os seis planos, contatos, horários, textos)
+   3. `supabase/migrations/20261221020000_login_rpc.sql` (limite de tentativas de login sem chave secreta)
+   4. `supabase/seed.sql` (conteúdo inicial: os seis planos, contatos, horários, textos)
 
    Se o editor avisar que as tabelas ficarão sem RLS, escolha **Run and enable RLS** (o arquivo já ativa o RLS; o aviso é só do detector).
 3. **Authentication → Sign In / Providers → Email**: mantenha e-mail/senha ativo e **desative “Allow new users to sign up”** (não há cadastro público).
@@ -18,7 +19,8 @@
    {{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/admin/nova-senha
    ```
    (faça o mesmo em **Invite user** com `type=invite`).
-6. **Project Settings → API Keys**: copie *Project URL*, a chave **publishable** e a chave **secret** para o `.env.local`.
+6. **Project Settings → API Keys**: copie *Project URL* e a chave **publishable** para o `.env.local`. O site não usa a
+   chave **secret**; não é preciso copiá-la.
 
 > O envio de e-mails padrão do Supabase tem limite baixo de mensagens por hora. Para recuperação de senha confiável
 > em produção, configure um SMTP próprio em Authentication → Emails → SMTP (ex.: Resend, Brevo).
@@ -31,20 +33,26 @@ Copie `.env.example` para `.env.local` e preencha. Nada disso vai para o Git (`.
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | SEO, sitemap, links de e-mail |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Leitura pública e sessão do painel (protegidas por RLS) |
-| `SUPABASE_SECRET_KEY` | **Só servidor**: limite de tentativas de login e script do admin |
-| `RATE_LIMIT_PEPPER` | Anonimiza e-mail/IP no registro de tentativas |
+| `SUPABASE_SECRET_KEY` | Opcional: só para o script `npm run admin:create` |
+| `RATE_LIMIT_PEPPER` | **Obrigatório**, 32+ caracteres aleatórios: protege o limite de tentativas de login |
 | `ADMIN_IDLE_MINUTES` | Encerramento por inatividade (padrão 120) |
 | `GOOGLE_SITE_VERIFICATION` | Meta tag do Search Console (opcional) |
 | `DEMO_*` | Apenas no projeto da demonstração (ver DEMO.md) |
 
 ## 3. Administrador único
 
-```powershell
-npm run admin:create -- email-do-dono@exemplo.com
-```
+Sem chave secreta, pelo painel do Supabase:
 
-O script registra o usuário como único administrador e imprime um **link de uso único** para definir a senha
-(mín. 12 caracteres, letras e números). Nenhuma senha é digitada pelo script nem fica no código.
+1. **Authentication → Users → Add user → Create new user**: e-mail do dono, senha criada por ele
+   (mín. 12 caracteres, letras e números) e **Auto Confirm User** marcado.
+2. **SQL Editor** → marque esse usuário como o administrador único:
+   ```sql
+   insert into public.admin_users (user_id)
+   select id from auth.users where email = 'email-do-dono@exemplo.com';
+   ```
+
+Alternativa com a chave secret no `.env.local`: `npm run admin:create -- email-do-dono@exemplo.com`, que imprime um
+link de uso único para definir a senha.
 Depois, a troca de senha e “Sair de todos os dispositivos” ficam em **Configurações → Conta**; a recuperação, em
 “Esqueci minha senha” na tela de login.
 
@@ -63,8 +71,8 @@ altura reais. O arquivo é usado sem alteração (sem recolorir/distorcer). Sem 
 
 1. Em netlify.com, entre com o GitHub → **Add new project → Import an existing project** → escolha o repositório.
    As configurações de build vêm do `netlify.toml` (não altere).
-2. **Environment variables**: cadastre as mesmas variáveis do `.env.local` (`SUPABASE_SECRET_KEY` e
-   `RATE_LIMIT_PEPPER` marcadas como *secret*). `NEXT_PUBLIC_SITE_URL` = endereço final do site.
+2. **Environment variables**: cadastre as variáveis do `.env.local` (`RATE_LIMIT_PEPPER` marcada como *secret*;
+   a chave secret do Supabase não é necessária). `NEXT_PUBLIC_SITE_URL` = endereço final do site.
 3. **Deploy**. O endereço inicial é `NOME.netlify.app` (o nome se escolhe em *Project configuration → Change project name*).
 4. Domínio próprio (opcional): *Domain management → Add a domain*.
 5. Em Supabase → URL Configuration, inclua o endereço final (`https://NOME.netlify.app/auth/confirm`).

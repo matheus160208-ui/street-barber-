@@ -51,7 +51,7 @@ Configuração do banco, do administrador e da publicação: **[docs/INSTALACAO.
 | `npm run test:db` | Migração + seed + RLS num PostgreSQL embutido (PGlite) |
 | `npm run test:e2e` | Navegador (Playwright/Python) desktop, celular e movimento reduzido — exige o site rodando |
 | `npm run check` | lint + typecheck + testes + build |
-| `npm run admin:create -- email` | Cria o administrador único e imprime o link para definir a senha |
+| `npm run admin:create -- email` | Opcional (exige a chave secret): cria o administrador e imprime o link para definir a senha |
 | `npm run demo:hash` | Gera o hash da senha da demonstração |
 | `npm run db:seed:generate` | Regenera `supabase/seed.sql` |
 
