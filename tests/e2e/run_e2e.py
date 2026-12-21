@@ -18,6 +18,12 @@ CASH = "https://cashbarber.com.br/streetcompanybarbearia/login"
 results: list[tuple[str, bool, str]] = []
 
 
+def address_confirmed(page):
+    """O site mostra o endereço só quando confirmado; senão pede o endereço pelo WhatsApp."""
+    text = page.locator("#localizacao address").inner_text()
+    return "pelo WhatsApp" not in text
+
+
 def check(name, fn):
     try:
         fn()
@@ -117,15 +123,24 @@ def site_checks(page, label, mobile):
             page.locator(f"#{sid}").scroll_into_view_if_needed()
             page.wait_for_timeout(1100)
             page.screenshot(path=str(OUT / f"{label}-{i:02d}-{sid}.png"))
-        # endereço não confirmado → sem mapa nem rota
+        # O mapa nunca carrega sozinho (só com clique). Endereço confirmado → texto + rota + botão do mapa;
+        # não confirmado → nada disso.
         assert page.locator("iframe[src*='google.com/maps']").count() == 0
-        assert page.locator("a[href*='maps/dir']").count() == 0
-    check(f"[{label}] seções finais sem dados não confirmados", sections_shots)
+        routes = page.locator("a[href*='maps/dir']").count()
+        if address_confirmed(page):
+            assert routes == 1, "endereço confirmado deve ter botão de rota"
+            assert page.locator("#localizacao").get_by_role("button", name="Carregar mapa").count() == 1
+        else:
+            assert routes == 0, "endereço não confirmado não pode ter rota"
+    check(f"[{label}] localização conforme o endereço confirmado", sections_shots)
 
     def jsonld():
         data = json.loads(page.locator("script[type='application/ld+json']").inner_text())
         assert data["@type"] == "HairSalon"
-        assert "address" not in data, "endereço não confirmado não deve ir ao JSON-LD"
+        if address_confirmed(page):
+            assert data["address"]["streetAddress"], "endereço confirmado deve ir ao JSON-LD"
+        else:
+            assert "address" not in data, "endereço não confirmado não deve ir ao JSON-LD"
         assert len(data["hasOfferCatalog"]["itemListElement"]) == 6
     check(f"[{label}] dados estruturados", jsonld)
 
