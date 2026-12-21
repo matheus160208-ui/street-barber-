@@ -13,8 +13,11 @@
 3. **Authentication → Sign In / Providers → Email**: mantenha e-mail/senha ativo e **desative “Allow new users to sign up”** (não há cadastro público).
 4. **Authentication → URL Configuration**:
    - Site URL: o endereço do site (ex.: `https://streetcompany.com.br`)
-   - Redirect URLs: `https://SEU-DOMINIO/auth/confirm` e `http://localhost:3000/auth/confirm`
-5. **Authentication → Emails → Reset password** — troque o link do modelo por:
+   - Redirect URLs: `https://SEU-DOMINIO/auth/confirm**` e `http://localhost:3000/auth/confirm**`
+5. **Sem SMTP próprio** o Supabase não deixa editar os modelos de e-mail. Tudo bem: com o modelo padrão a recuperação
+   de senha funciona, desde que o link do e-mail seja aberto **no mesmo navegador** em que a recuperação foi pedida.
+   **Com SMTP próprio** (recomendado, ver abaixo), em **Authentication → Emails → Reset password** troque o link por
+   (assim o link funciona em qualquer aparelho):
    ```
    {{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/admin/nova-senha
    ```
