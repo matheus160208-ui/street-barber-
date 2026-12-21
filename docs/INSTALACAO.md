@@ -5,7 +5,10 @@
 1. Crie um projeto em <https://supabase.com> (região **South America (São Paulo)**). Guarde a senha do banco num gerenciador de senhas.
 2. **SQL Editor** → cole e execute, nesta ordem:
    1. `supabase/migrations/20261221000000_initial.sql` (tabelas, RLS, auditoria, bucket `media`)
-   2. `supabase/seed.sql` (conteúdo inicial: os seis planos, contatos, horários, textos)
+   2. `supabase/migrations/20261221010000_grants.sql` (permissões: projetos novos do Supabase não liberam as tabelas sozinhos)
+   3. `supabase/seed.sql` (conteúdo inicial: os seis planos, contatos, horários, textos)
+
+   Se o editor avisar que as tabelas ficarão sem RLS, escolha **Run and enable RLS** (o arquivo já ativa o RLS; o aviso é só do detector).
 3. **Authentication → Sign In / Providers → Email**: mantenha e-mail/senha ativo e **desative “Allow new users to sign up”** (não há cadastro público).
 4. **Authentication → URL Configuration**:
    - Site URL: o endereço do site (ex.: `https://streetcompany.com.br`)

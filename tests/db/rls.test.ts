@@ -6,7 +6,9 @@ import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 
 const root = new URL("../../", import.meta.url);
-const migration = readFileSync(new URL("supabase/migrations/20261221000000_initial.sql", root), "utf8");
+const migration = ["20261221000000_initial.sql", "20261221010000_grants.sql"]
+  .map((f) => readFileSync(new URL(`supabase/migrations/${f}`, root), "utf8"))
+  .join("\n");
 const seed = readFileSync(new URL("supabase/seed.sql", root), "utf8");
 
 const ADMIN = "11111111-1111-1111-1111-111111111111";
@@ -41,9 +43,7 @@ before(async () => {
   await db.exec(STUBS);
   await db.exec(migration);
   await db.exec(`
-    grant select, insert, update, delete on all tables in schema public to anon, authenticated, service_role;
     grant select, insert, update, delete on all tables in schema storage to authenticated;
-    grant usage on all sequences in schema public to authenticated, service_role;
     insert into auth.users values ('${ADMIN}', 'admin@teste.local'), ('${OTHER}', 'outro@teste.local');
     insert into public.admin_users values ('${ADMIN}');
   `);
@@ -64,10 +64,9 @@ test("seed cria exatamente os seis planos com os valores corretos", async () => 
 });
 
 test("visitante anônimo não lê o rascunho, mas lê as publicações", async () => {
-  const draft = await as("anon", null, "select * from public.services");
-  assert.equal(draft.rows.length, 0);
-  const settings = await as("anon", null, "select * from public.site_settings");
-  assert.equal(settings.rows.length, 0);
+  // sem GRANT: o visitante nem consegue consultar o rascunho
+  await assert.rejects(as("anon", null, "select * from public.services"), /permission denied/);
+  await assert.rejects(as("anon", null, "select * from public.site_settings"), /permission denied/);
   await assert.rejects(as("anon", null, "insert into public.releases (snapshot) values ('{}')"));
   await db.exec(`insert into public.releases (snapshot, published_by) values ('{"version":1}', '${ADMIN}')`);
   const pub = await as("anon", null, "select id from public.releases");
@@ -126,8 +125,7 @@ test("restrições de dados", async () => {
 
 test("tentativas de login só acessíveis pela chave secreta", async () => {
   await assert.rejects(as("anon", null, "insert into public.login_attempts (key_hash, success) values ('x', false)"));
-  const r = await as("authenticated", ADMIN, "select * from public.login_attempts");
-  assert.equal(r.rows.length, 0);
+  await assert.rejects(as("authenticated", ADMIN, "select * from public.login_attempts"), /permission denied/);
   await as("service_role", null, "insert into public.login_attempts (key_hash, success) values ('x', false)");
   await as("service_role", null, "select public.prune_login_attempts()");
 });
